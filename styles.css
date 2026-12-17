@@ -44,3 +44,16 @@ body { margin:0; min-height:100vh; background:#0b0b0a; color:var(--text); font-f
 @media(max-width:760px){.admin-shell{min-width:0}.admin-columns{grid-template-columns:1fr}.admin-menu{grid-template-columns:repeat(2,1fr)}.world-map{height:560px}.map-region{width:120px}.world-map .region-1{left:3%;top:9%}.world-map .region-2{left:54%;top:20%}.world-map .region-3{left:10%;top:40%}.world-map .region-4{left:54%;top:54%}.world-map .region-5{left:20%;top:72%}.map-line{display:none}}
 @media(max-width:760px){.village{grid-template-columns:58px 1fr}.village-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}.village-actions button{min-width:0}}
 @media(max-width:1100px){.layout{grid-template-columns:220px 1fr}.journal-panel{display:none}.map-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.layout{grid-template-columns:1fr}.player-panel{display:none}.topbar{padding:0 12px}.brand b{font-size:15px}.tabs{overflow-x:auto}.tab{padding:0 10px}.map-grid,.shop-grid,.inventory-grid,.alchemy-grid{grid-template-columns:repeat(2,1fr)}.fight-area{grid-template-columns:1fr 50px 1fr}.view{padding:14px}}
+.world-map {height:auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;padding:48px 12px 12px}
+.map-region {position:relative;left:auto!important;top:auto!important;width:auto;text-align:left;border:1px solid var(--line);background:rgba(22,22,19,.94);padding:12px;cursor:default}
+.map-region .node {width:48px;height:48px;margin:0 0 8px;font-size:23px}
+.map-region h3 {font-size:13px;margin:5px 0}.map-region p {min-height:24px;font-size:10px}
+.map-region small {display:block;color:var(--gold);font-size:9px;margin:6px 0}
+.map-region.locked:after {content:"Відкриється на цьому рівні";font-size:8px;margin:0 0 6px}
+.map-actions {display:grid;gap:5px;margin-top:8px}
+.map-action {width:100%;padding:8px 5px;border:1px solid #4a463d;background:#24221e;color:var(--text);font-size:9px;cursor:pointer}
+.map-action:hover:not(:disabled) {border-color:var(--gold);color:var(--gold2)}
+.map-action.village-link {color:var(--gold2)}
+.map-action:disabled {opacity:.38;cursor:not-allowed}
+@media(max-width:760px){.world-map{grid-template-columns:repeat(2,minmax(0,1fr));height:auto;padding:42px 8px 8px}.map-region{width:auto}.map-region .node{margin:0 0 8px}}
+@media(max-width:420px){.world-map{grid-template-columns:1fr}}

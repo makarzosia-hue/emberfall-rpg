@@ -13,24 +13,57 @@ function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function addJournal(title,text){state.journal.unshift({title,text,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}); if(state.journal.length>20)state.journal.pop()}
 
 const locations=[
-  {name:"Сірий Провулок",level:1,icon:"⌂",desc:"Прибічні руїн та блукачі",enemies:["Щур-некромант","Покинутий розбійник","Тіньовий пес"],boss:"Кровавий Смітник"},
-  {name:"Залишки Дуба",level:2,icon:"♧",desc:"Ліс зі старими прокляттями",enemies:["Лісовик","Отруйний павук","Гнила моль"],boss:"Древній Корінець"},
-  {name:"Соляна Глибина",level:3,icon:"♜",desc:"Печери під соляним морем",enemies:["Кристальний голем","Печерний скелет","Соляна гідра"],boss:"Господар Криг"},
-  {name:"Палац Диму",level:4,icon:"♛",desc:"Трон з попелу й кісток",enemies:["Попелястий лицар","Димовий маг","Желірний демон"],boss:"Граф Сажа"},
-  {name:"Серце Безодні",level:5,icon:"♄",desc:"Джерело стародавнього зла",enemies:["Вартовий розпад","Темний вельможа","Безодневий жах"],boss:"Вічний Архонт"}
-];
+  {name:"Сірий Провулок",icon:"⌂",desc:"Руїни та блукачі",enemies:["Щур-некромант","Покинутий розбійник","Тіньовий пес"],boss:"Кровавий Смітник"},
+  {name:"Залишки Дуба",icon:"♧",desc:"Ліс зі старими прокляттями",enemies:["Лісовик","Отруйний павук","Гнила моль"],boss:"Древній Корінець"},
+  {name:"Соляна Глибина",icon:"♜",desc:"Печери під соляним морем",enemies:["Кристальний голем","Печерний скелет","Соляна гідра"],boss:"Господар Криг"},
+  {name:"Палац Диму",icon:"♛",desc:"Трон з попелу й кісток",enemies:["Попелястий лицар","Димовий маг","Желірний демон"],boss:"Граф Сажа"},
+  {name:"Серце Безодні",icon:"♄",desc:"Джерело стародавнього зла",enemies:["Вартовий розпаду","Темний вельможа","Безодневий жах"],boss:"Вічний Архонт"},
+  {name:"Крижані Межі",icon:"❄",desc:"Вічний холод і вовчі зграї",enemies:["Крижаний вовк","Сніговий привид","Льодяний лицар"],boss:"Матір Завірюхи"},
+  {name:"Забуті Болота",icon:"♨",desc:"Трясовина, отрути й давні духи",enemies:["Болотний людожер","Отруйна гідра","Трясовинний дух"],boss:"Король Трясовини"},
+  {name:"Обсидіановий Хребет",icon:"▲",desc:"Вулканічні гори та лавові потоки",enemies:["Лавовий голем","Драконяче поріддя","Попелястий титан"],boss:"Вогняний Колос"},
+  {name:"Трон Порожнечі",icon:"♄",desc:"Останній шлях до темного володаря",enemies:["Страж Порожнечі","Пожирач зірок","Безіменний жнець"],boss:"Володар Безодні"}
+].map((location,i)=>({...location,level:1+i*5}));
 const herbData=[
   {id:"common",name:"Проста трава",icon:"♧",class:"herb-common",sell:8,desc:"Звичайна цілюща рослина"},
   {id:"rare",name:"Рідкісна трава",icon:"❧",class:"herb-rare",sell:20,desc:"Рідкісний лісовий корінь"},
   {id:"epic",name:"Суперрідкісна",icon:"✣",class:"herb-epic",sell:55,desc:"Сяйлива есенційна квітка"}
 ];
-const villages=[
-  {name:"Попелястий Городок",level:1,icon:"♜",desc:"Перший притулок на краю руїн",shop:[{name:"Зілля здоров’я",type:"health",price:30,desc:"Відновлює 45 HP",icon:"♨"}]},
-  {name:"Хутір Зеленого Дуба",level:2,icon:"♧",desc:"Тихе село серед проклятого лісу",shop:[{name:"Зілля атаки",type:"attack",price:65,desc:"Наступна атака +12 шкоди",icon:"⚔"},{name:"Рідкісна трава",type:"rare",price:45,desc:"Складник для алхімії",icon:"❧"}]},
-  {name:"Соляна Гавань",level:3,icon:"⚓",desc:"Приморське село солеварів",shop:[{name:"Зілля здоров’я",type:"health",price:25,desc:"Відновлює 45 HP",icon:"♨"},{name:"Соляна броня",type:"armor",price:350,def:11,desc:"+11 до захисту",icon:"◈"}]},
-  {name:"Димне Підгір’я",level:4,icon:"♨",desc:"Село біля вулканічних шахт",shop:[{name:"Зілля атаки",type:"attack",price:55,desc:"Наступна атака +12 шкоди",icon:"⚔"},{name:"Суперрідкісна трава",type:"epic",price:180,desc:"Рідкісний алхімічний компонент",icon:"✣"},{name:"Клинок Диму",type:"weapon",price:620,power:24,desc:"+24 до атаки",icon:"⚔"}]},
-  {name:"Останній Прихисток",level:5,icon:"✦",desc:"Фортеця перед Серцем Безодні",shop:[{name:"Зілля здоров’я",type:"health",price:20,desc:"Відновлює 45 HP",icon:"♨"},{name:"Архонтова броня",type:"armor",price:900,def:18,desc:"+18 до захисту",icon:"◈"},{name:"Архонтів клинок",type:"weapon",price:1100,power:30,desc:"+30 до атаки",icon:"⚔"}]}
-];
+const villageNames=["Попелястий Городок","Хутір Зеленого Дуба","Соляна Гавань","Димне Підгір’я","Зоряний Перевал","Крижана Застава","Вербова Трясовина","Обсидіановий Брід","Останній Прихисток"];
+const villages=locations.map((location,i)=>{
+  const level=location.level;
+  return {
+    name:villageNames[i],level,icon:["♜","♧","⚓","♨","✦","❄","♨","▲","✦"][i],
+    desc:["Притулок на краю руїн","Затишний хутір серед лісу","Гавань солеварів","Село біля вулканічних шахт","Торговий пост на зоряній дорозі","Фортеця крижаного кордону","Острівець серед боліт","Гірське селище ковалів","Остання безпечна фортеця"][i],
+    shop:[
+      {name:"Зілля здоров’я",type:"health",price:20+level*3,desc:"Відновлює 45 HP",icon:"♨"},
+      {name:`Зброя ${["Мандрівника","Дуба","Соляного Варту","Попелу","Зорі","Криги","Трясовини","Обсидіану","Архонта"][i]}`,type:"weapon",price:45+level*level*3,power:5+level*2,desc:`+${5+level*2} до атаки`,icon:"⚔"},
+      {name:`Броня ${["Мандрівника","Дуба","Соляного Варту","Попелу","Зорі","Криги","Трясовини","Обсидіану","Архонта"][i]}`,type:"armor",price:35+level*level*2,def:2+Math.floor(level*.9),desc:`+${2+Math.floor(level*.9)} до захисту`,icon:"◈"}
+    ]
+  };
+});
+
+function xpRequirement(level){return Math.round(100+(level-1)*35)}
+function enemyDamageRange(level){
+  const steps=[[1,5,6],[12,10,15],[23,25,45],[40,70,95],[45,70,95]];
+  const next=steps.findIndex(step=>step[0]>=level);
+  if(next<=0)return steps[0].slice(1);
+  const [loLevel,loMin,loMax]=steps[next-1],[hiLevel,hiMin,hiMax]=steps[next];
+  const ratio=(level-loLevel)/(hiLevel-loLevel);
+  return [Math.round(loMin+(hiMin-loMin)*ratio),Math.round(loMax+(hiMax-loMax)*ratio)];
+}
+function grantXp(amount){
+  if(state.level>=45)return;
+  state.xp+=amount;
+  while(state.level<45&&state.xp>=state.xpNext){
+    state.xp-=state.xpNext;
+    state.level++;
+    state.maxHp+=12;
+    state.hp=state.maxHp;
+    state.xpNext=xpRequirement(state.level);
+    addJournal("Новий рівень!",`Ти досягнув ${state.level} рівня.`);
+  }
+  if(state.level>=45){state.level=45;state.xp=0;state.xpNext=xpRequirement(45)}
+}
 
 function renderAll(){renderStats();renderJournal();const active=document.querySelector(".tab.active");renderView(active?.dataset.view||"map")}
 function renderStats(){
@@ -53,15 +86,17 @@ function renderView(view){
   if(view==="inventory")renderInventory();
 }
 function renderMap(){
-  document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Карта світу Емберфолл</h1><p>Пройди п’ять провінцій до Серця Безодні</p></div><strong>Рівень героя: ${state.level}</strong></div><div class="world-map"><span class="map-title">КОРДОН НАДІЇ · КАРТА РЕГІОНІВ</span><i class="map-line map-route-1"></i><i class="map-line map-route-2"></i><i class="map-line map-route-3"></i><i class="map-line map-route-4"></i>${locations.map((l,i)=>`<div class="map-region region-${i+1} ${state.level<l.level?"locked":""}" data-location="${i}"><div class="node">${l.icon}</div><h3>${l.name}</h3><p>${l.desc}</p></div>`).join("")}</div><p style="font-size:11px;color:var(--muted);margin:12px 0 0">Села розташовані поруч із провінціями — перейти до них можна через вкладку «СЕЛА».</p>`;
-  document.querySelectorAll(".map-region").forEach(el=>el.onclick=()=>enterLocation(+el.dataset.location));
+  document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Карта світу Емберфолл</h1><p>45 рівнів пригод · Обирай провінцію або заходь у село відпочити</p></div><strong>Рівень ${state.level} / 45</strong></div><div class="world-map"><span class="map-title">КОРДОН НАДІЇ · 9 ПРОВІНЦІЙ І 9 СІЛ</span>${locations.map((l,i)=>`<article class="map-region ${state.level<l.level?"locked":""}"><div class="node">${l.icon}</div><h3>${l.name}</h3><p>${l.desc}</p><small>Від рівня ${l.level}</small><div class="map-actions"><button class="map-action" data-location="${i}" ${state.level<l.level?"disabled":""}>ДОСЛІДИТИ</button><button class="map-action village-link" data-village="${i}" ${state.level<l.level?"disabled":""}>СЕЛО: ${villages[i].name}</button></div></article>`).join("")}</div>`;
+  document.querySelectorAll("[data-location]").forEach(el=>el.onclick=()=>enterLocation(+el.dataset.location));
+  document.querySelectorAll(".village-link").forEach(el=>el.onclick=()=>visitVillage(+el.dataset.village));
 }
 function enterLocation(i){
   const loc=locations[i];if(state.level<loc.level){toast(`Потрібен рівень ${loc.level}`);return}
-  const boss=i===4||Math.random()<.18;
+  const boss=i===locations.length-1||Math.random()<.18;
   const name=boss?loc.boss:(loc.enemies[rand(0,loc.enemies.length-1)]);
-  const mult=boss?1.7:1; const maxHp=Math.round((35+loc.level*18)*mult+state.level*2);
-  currentEnemy={name,maxHp,hp:maxHp,power:rand(6+loc.level*2,10+loc.level*3)*mult,boss,loc:loc.name};
+  const mult=boss?1.7:1, [minPower,maxPower]=enemyDamageRange(loc.level);
+  const maxHp=Math.round((55+loc.level*11)*mult);
+  currentEnemy={name,maxHp,hp:maxHp,power:rand(minPower,maxPower)*(boss?1.15:1),boss,loc:loc.name};
   battleLog=[`Ти зустрів ${name}.`,`Бій почався!`]; renderBattle();
 }
 function renderBattle(){
@@ -84,12 +119,12 @@ function attack(){
 function updateBattle(){document.getElementById("enemyHp").textContent=`${Math.max(0,currentEnemy.hp)} / ${currentEnemy.maxHp} HP`;document.getElementById("battleHp").style.width=`${Math.max(0,state.hp/state.maxHp*100)}%`;document.getElementById("combatLog").innerHTML=battleLog.slice(-8).map(x=>`<div>${x}</div>`).join("");renderStats()}
 function useHealth(){if(state.potions.health<=0){battleLog.push("У тебе немає зілля.");updateBattle();return}state.potions.health--;state.hp=Math.min(state.maxHp,state.hp+45);battleLog.push("Ти випив зілля здоров’я (+45).");updateBattle()}
 function winBattle(){
-  let gold=rand(12,25)+state.level*4,xp=rand(24,38)+state.level*8;
+  let gold=rand(12,25)+state.level*4,xp=rand(30,45)+state.level*16;
   if(currentEnemy.boss){gold*=2;xp*=2;state.essence+=rand(2,4)}
-  state.gold+=gold;state.xp+=xp;
+  state.gold+=gold;grantXp(xp);
   battleLog.push(`Перемога! +${gold} золота, +${xp} досвіду.`);
   addJournal(currentEnemy.boss?"БОС ПЕРЕМОЖЕНИЙ":"Ворог переможений",`${currentEnemy.name} ${currentEnemy.boss?"пав у":"був переможений у"} ${currentEnemy.loc}.`);
-  if(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext+=60;state.maxHp+=20;state.hp=state.maxHp;battleLog.push("Новий рівень!")}
+  if(state.level>=45)battleLog.push("Досягнуто максимальний 45 рівень!");
   save();renderStats();updateBattle();currentEnemy=null;
   setTimeout(()=>renderMap(),700);
 }
@@ -100,16 +135,10 @@ function renderShop(){
   document.querySelectorAll(".buy-btn").forEach(b=>b.onclick=()=>buyItem(getShopItems()[+b.dataset.i]));
 }
 function getShopItems(){
-  return [
-    {type:"weapon",name:"Кований меч",icon:"⚔",level:1,price:120,power:9,desc:"+9 до атаки",},
-    {type:"armor",name:"Шкіряний щит",icon:"◈",level:1,price:110,def:5,desc:"+5 до захисту"},
-    {type:"weapon",name:"Меч стража",icon:"⚔",level:2,price:260,power:14,desc:"+14 до атаки"},
-    {type:"armor",name:"Лускова броня",icon:"◈",level:2,price:240,def:8,desc:"+8 до захисту"},
-    {type:"weapon",name:"Клинок Попелу",icon:"⚔",level:3,price:520,power:21,desc:"+21 до атаки"},
-    {type:"armor",name:"Броня Золотої ночі",icon:"◈",level:4,price:780,def:14,desc:"+14 до захисту"}
-  ].filter(i=>i.level<=state.level);
+  const village=[...villages].reverse().find(item=>state.level>=item.level)||villages[0];
+  return village.shop.map(item=>({...item,level:village.level}));
 }
-function buyItem(item){if(state.level<item.level){toast("Недостатній рівень");return}if(state.gold<item.price){toast("Недостатньо золота");return}state.gold-=item.price;if(item.type==="weapon")state.weapon={name:item.name,power:item.power};else state.armor={name:item.name,def:item.def};addJournal("Нова збруя",`Придбано: ${item.name}.`);save();renderAll();toast("Предмет придбано")}
+function buyItem(item){if(state.level<item.level){toast("Недостатній рівень");return}if(state.gold<item.price){toast("Недостатньо золота");return}state.gold-=item.price;if(item.type==="health")state.potions.health++;else if(item.type==="attack")state.potions.attack++;else if(item.type==="weapon")state.weapon={name:item.name,power:item.power};else if(item.type==="armor")state.armor={name:item.name,def:item.def};addJournal("Покупка",`Придбано: ${item.name}.`);save();renderAll();toast("Предмет придбано")}
 
 function renderVillages(){
   document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Села Емберфоллу</h1><p>Відпочивай і поповнюй запаси в безпечних місцях</p></div><strong>${state.gold} золота</strong></div>${villages.map((v,i)=>`<article class="village ${state.level<v.level?"locked":""}"><div class="village-icon">${v.icon}</div><div><h2>${v.name}</h2><p>${v.desc} · Рівень провінції ${v.level}</p></div><div class="village-actions"><button class="action-btn" data-visit="${i}" ${state.level<v.level?'disabled style="opacity:.4"':''}>ВДІТАТИ</button><button class="action-btn" data-rest="${i}" ${state.level<v.level?'disabled style="opacity:.4"':''}>ВІДПОЧИТИ</button></div></article>`).join("")}`;
@@ -200,23 +229,23 @@ function renderAdminPage(page){
   if(page==="player")pane.innerHTML=`<div class="admin-cards">${adminCard("Рівень героя","Підвищити або встановити точне значення.","level","Рівень +1")}${adminCard("Повне здоров’я","Відновити HP до максимуму.","heal","Лікувати")}${adminCard("Досвід","Додати досвід для прокачки персонажа.","xp","Додати 100 XP")}${adminCard("Максимальна сила","Встановити зброю рівня героя.","weapon","Дати легендарну зброю")}</div>`;
   if(page==="resources")pane.innerHTML=`<div class="admin-cards">${adminCard("Золото","Додати золото до гаманця героя.","gold","Додати 500 золота")}${adminCard("Есенція","Додати магічну есенцію.","essence","Додати 10 есенції")}${adminCard("Зілля здоров’я","Поповнити запаси цілющих настоянок.","potionhp","Додати 10 зіль")}${adminCard("Зілля атаки","Поповнити зілля підсилення атаки.","potionatk","Додати 10 зіль")}</div>`;
   if(page==="inventory")pane.innerHTML=`<div class="admin-cards">${adminCard("Прості трави","Додати 10 одиниць звичайних трав.","herbs","Додати прості трави")}${adminCard("Рідкісні трави","Додати 10 одиниць рідкісних трав.","rare","Додати рідкісні трави")}${adminCard("Суперрідкісні","Додати 10 легендарних квітів.","epic","Додати суперрідкісні")}${adminCard("Повний інвентар","Заповнити всі комірки корисними предметами.","allitems","Заповнити інвентар")}</div>`;
-  if(page==="world")pane.innerHTML=`<div class="admin-cards">${adminCard("Відкрити карту","Зробити доступними всі п’ять локацій.","unlock","Відкрити всі локації")}${adminCard("Босові нагороди","Отримати есенцію та золото за босів.","bossloot","Додати босові трофеї")}${adminCard("Захисна броня","Одягти епічну броню не залежно від рівня.","armor","Дати броню епохи")}${adminCard("Телепорт до табору","Відновити героя та завершити поточний бій.","teleport","Повернутися в табір")}</div>`;
-  if(page==="danger")pane.innerHTML=`<div class="admin-cards">${adminCard("Кишенькове злиття","Скинути протиборчий статус і лікування.","heal","Швидке очищення")}${adminCard("Скинути гру","Повністю видалити локальний прогрес.","reset","СКИНУТИ ВСЕ",true)}<div class="admin-card"><h3>Точне редагування</h3><p>Змінити рівень або золото вручну.</p><div class="admin-inputs"><label>Рівень<input id="setLevel" type="number" min="1" max="99" value="${state.level}"></label><label>Золото<input id="setGold" type="number" min="0" value="${state.gold}"></label></div><button data-admin="setvalues" style="margin-top:8px">Застосувати значення</button></div></div>`;
+  if(page==="world")pane.innerHTML=`<div class="admin-cards">${adminCard("Відкрити карту","Зробити доступними всі дев’ять провінцій і сіл.","unlock","Відкрити всі локації")}${adminCard("Босові нагороди","Отримати есенцію та золото за босів.","bossloot","Додати босові трофеї")}${adminCard("Захисна броня","Одягти епічну броню не залежно від рівня.","armor","Дати броню епохи")}${adminCard("Телепорт до табору","Відновити героя та завершити поточний бій.","teleport","Повернутися в табір")}</div>`;
+  if(page==="danger")pane.innerHTML=`<div class="admin-cards">${adminCard("Кишенькове злиття","Скинути протиборчий статус і лікування.","heal","Швидке очищення")}${adminCard("Скинути гру","Повністю видалити локальний прогрес.","reset","СКИНУТИ ВСЕ",true)}<div class="admin-card"><h3>Точне редагування</h3><p>Змінити рівень або золото вручну.</p><div class="admin-inputs"><label>Рівень<input id="setLevel" type="number" min="1" max="45" value="${state.level}"></label><label>Золото<input id="setGold" type="number" min="0" value="${state.gold}"></label></div><button data-admin="setvalues" style="margin-top:8px">Застосувати значення</button></div></div>`;
   pane.querySelectorAll("[data-admin]").forEach(b=>b.onclick=()=>adminAction(b.dataset.admin));
 }
 function adminAction(a){
-  if(a==="gold")state.gold+=500;if(a==="essence")state.essence+=10;if(a==="level"){state.level++;state.maxHp+=20;state.hp=state.maxHp}
-  if(a==="xp"){state.xp+=100;if(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext+=60;state.maxHp+=20;state.hp=state.maxHp}}
+  if(a==="gold")state.gold+=500;if(a==="essence")state.essence+=10;if(a==="level"&&state.level<45){state.level++;state.maxHp+=12;state.hp=state.maxHp;state.xpNext=xpRequirement(state.level)}
+  if(a==="xp")grantXp(100);
   if(a==="weapon")state.weapon={name:"Легендарний Клинок",power:35};
   if(a==="herbs")state.herbs.common+=10;if(a==="rare")state.herbs.rare+=10;if(a==="epic")state.herbs.epic+=10;
   if(a==="allitems"){state.herbs.common+=20;state.herbs.rare+=10;state.herbs.epic+=5;state.potions.health+=10;state.potions.attack+=5;state.essence+=5}
   if(a==="potionhp")state.potions.health+=10;if(a==="potionatk")state.potions.attack+=10;
-  if(a==="unlock"){state.level=Math.max(state.level,5);state.hp=state.maxHp}
+  if(a==="unlock"){state.level=45;state.maxHp=100+(state.level-1)*12;state.hp=state.maxHp;state.xp=0;state.xpNext=xpRequirement(state.level)}
   if(a==="bossloot"){state.essence+=10;state.gold+=1000}
   if(a==="armor")state.armor={name:"Ебонітова броня",def:22};
   if(a==="teleport"){currentEnemy=null;state.hp=state.maxHp}
   if(a==="heal"){state.hp=state.maxHp}
-  if(a==="setvalues"){const level=Math.max(1,+document.getElementById("setLevel").value||1),gold=Math.max(0,+document.getElementById("setGold").value||0);state.level=level;state.gold=gold;state.maxHp=100+(level-1)*20;state.hp=state.maxHp}
+  if(a==="setvalues"){const level=Math.min(45,Math.max(1,+document.getElementById("setLevel").value||1)),gold=Math.max(0,+document.getElementById("setGold").value||0);state.level=level;state.gold=gold;state.maxHp=100+(level-1)*12;state.hp=state.maxHp;state.xp=0;state.xpNext=xpRequirement(level)}
   if(a==="reset"){localStorage.removeItem("emberfall-save");state=JSON.parse(JSON.stringify(defaultState))}
   save();renderAll();document.getElementById("modal").classList.remove("open");toast(a==="reset"?"Прогрес скинуто":"Адмін-зміна застосована");
 }
