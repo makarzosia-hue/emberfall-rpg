@@ -24,6 +24,13 @@ const herbData=[
   {id:"rare",name:"Рідкісна трава",icon:"❧",class:"herb-rare",sell:20,desc:"Рідкісний лісовий корінь"},
   {id:"epic",name:"Суперрідкісна",icon:"✣",class:"herb-epic",sell:55,desc:"Сяйлива есенційна квітка"}
 ];
+const villages=[
+  {name:"Попелястий Городок",level:1,icon:"♜",desc:"Перший притулок на краю руїн",shop:[{name:"Зілля здоров’я",type:"health",price:30,desc:"Відновлює 45 HP",icon:"♨"}]},
+  {name:"Хутір Зеленого Дуба",level:2,icon:"♧",desc:"Тихе село серед проклятого лісу",shop:[{name:"Зілля атаки",type:"attack",price:65,desc:"Наступна атака +12 шкоди",icon:"⚔"},{name:"Рідкісна трава",type:"rare",price:45,desc:"Складник для алхімії",icon:"❧"}]},
+  {name:"Соляна Гавань",level:3,icon:"⚓",desc:"Приморське село солеварів",shop:[{name:"Зілля здоров’я",type:"health",price:25,desc:"Відновлює 45 HP",icon:"♨"},{name:"Соляна броня",type:"armor",price:350,def:11,desc:"+11 до захисту",icon:"◈"}]},
+  {name:"Димне Підгір’я",level:4,icon:"♨",desc:"Село біля вулканічних шахт",shop:[{name:"Зілля атаки",type:"attack",price:55,desc:"Наступна атака +12 шкоди",icon:"⚔"},{name:"Суперрідкісна трава",type:"epic",price:180,desc:"Рідкісний алхімічний компонент",icon:"✣"},{name:"Клинок Диму",type:"weapon",price:620,power:24,desc:"+24 до атаки",icon:"⚔"}]},
+  {name:"Останній Прихисток",level:5,icon:"✦",desc:"Фортеця перед Серцем Безодні",shop:[{name:"Зілля здоров’я",type:"health",price:20,desc:"Відновлює 45 HP",icon:"♨"},{name:"Архонтова броня",type:"armor",price:900,def:18,desc:"+18 до захисту",icon:"◈"},{name:"Архонтів клинок",type:"weapon",price:1100,power:30,desc:"+30 до атаки",icon:"⚔"}]}
+];
 
 function renderAll(){renderStats();renderJournal();const active=document.querySelector(".tab.active");renderView(active?.dataset.view||"map")}
 function renderStats(){
@@ -41,11 +48,12 @@ function renderJournal(){
 function renderView(view){
   if(view==="map")renderMap();
   if(view==="shop")renderShop();
+  if(view==="villages")renderVillages();
   if(view==="alchemy")renderAlchemy();
   if(view==="inventory")renderInventory();
 }
 function renderMap(){
-  document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Карта світу Емберфолл</h1><p>Пройди п’ять провінцій до Серця Безодні</p></div><strong>Рівень героя: ${state.level}</strong></div><div class="world-map"><span class="map-title">КОРДОН НАДІЇ · КАРТА РЕГІОНІВ</span><i class="map-line map-route-1"></i><i class="map-line map-route-2"></i><i class="map-line map-route-3"></i><i class="map-line map-route-4"></i>${locations.map((l,i)=>`<div class="map-region region-${i+1} ${state.level<l.level?"locked":""}" data-location="${i}"><div class="node">${l.icon}</div><h3>${l.name}</h3><p>${l.desc}</p></div>`).join("")}</div>`;
+  document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Карта світу Емберфолл</h1><p>Пройди п’ять провінцій до Серця Безодні</p></div><strong>Рівень героя: ${state.level}</strong></div><div class="world-map"><span class="map-title">КОРДОН НАДІЇ · КАРТА РЕГІОНІВ</span><i class="map-line map-route-1"></i><i class="map-line map-route-2"></i><i class="map-line map-route-3"></i><i class="map-line map-route-4"></i>${locations.map((l,i)=>`<div class="map-region region-${i+1} ${state.level<l.level?"locked":""}" data-location="${i}"><div class="node">${l.icon}</div><h3>${l.name}</h3><p>${l.desc}</p></div>`).join("")}</div><p style="font-size:11px;color:var(--muted);margin:12px 0 0">Села розташовані поруч із провінціями — перейти до них можна через вкладку «СЕЛА».</p>`;
   document.querySelectorAll(".map-region").forEach(el=>el.onclick=()=>enterLocation(+el.dataset.location));
 }
 function enterLocation(i){
@@ -102,6 +110,38 @@ function getShopItems(){
   ].filter(i=>i.level<=state.level);
 }
 function buyItem(item){if(state.level<item.level){toast("Недостатній рівень");return}if(state.gold<item.price){toast("Недостатньо золота");return}state.gold-=item.price;if(item.type==="weapon")state.weapon={name:item.name,power:item.power};else state.armor={name:item.name,def:item.def};addJournal("Нова збруя",`Придбано: ${item.name}.`);save();renderAll();toast("Предмет придбано")}
+
+function renderVillages(){
+  document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Села Емберфоллу</h1><p>Відпочивай і поповнюй запаси в безпечних місцях</p></div><strong>${state.gold} золота</strong></div>${villages.map((v,i)=>`<article class="village ${state.level<v.level?"locked":""}"><div class="village-icon">${v.icon}</div><div><h2>${v.name}</h2><p>${v.desc} · Рівень провінції ${v.level}</p></div><div class="village-actions"><button class="action-btn" data-visit="${i}" ${state.level<v.level?'disabled style="opacity:.4"':''}>ВДІТАТИ</button><button class="action-btn" data-rest="${i}" ${state.level<v.level?'disabled style="opacity:.4"':''}>ВІДПОЧИТИ</button></div></article>`).join("")}`;
+  document.querySelectorAll("[data-rest]").forEach(b=>b.onclick=()=>restAtVillage(+b.dataset.rest));
+  document.querySelectorAll("[data-visit]").forEach(b=>b.onclick=()=>visitVillage(+b.dataset.visit));
+}
+function restAtVillage(i){
+  const v=villages[i];if(state.level<v.level){toast(`Село відкриється на рівні ${v.level}`);return}
+  state.hp=state.maxHp;save();renderStats();
+  addJournal("Відпочинок",`Здоров’я повністю відновлено в селі «${v.name}».`);
+  save();renderJournal();toast("Здоров’я повністю відновлено");
+}
+function visitVillage(i){
+  const v=villages[i];if(state.level<v.level){toast(`Село відкриється на рівні ${v.level}`);return}
+  document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>${v.name}</h1><p>${v.desc}</p></div><button class="action-btn" id="backVillages">УСІ СЕЛА</button></div><div class="village"><div class="village-icon">${v.icon}</div><div><h2>Приют мандрівника</h2><p>Безплатне відновлення здоров’я</p></div><div class="village-actions"><button class="action-btn" id="restHere">ВІДПОЧИТИ · БЕЗКОШТОВНО</button></div></div><h3 class="section-title">Сільська крамниця</h3><div class="shop-grid">${v.shop.map((item,j)=>`<div class="item-card"><div class="item-top"><span class="item-icon">${item.icon}</span><small>СЕЛО · LVL ${v.level}</small></div><h3>${item.name}</h3><p>${item.desc}</p><footer><span class="price">${item.price} ◉</span><button class="buy-btn village-buy" data-item="${j}" data-village="${i}">КУПИТИ</button></footer></div>`).join("")}</div>`;
+  document.getElementById("backVillages").onclick=renderVillages;
+  document.getElementById("restHere").onclick=()=>restAtVillage(i);
+  document.querySelectorAll(".village-buy").forEach(b=>b.onclick=()=>buyVillageItem(+b.dataset.village,+b.dataset.item));
+}
+function buyVillageItem(villageIndex,itemIndex){
+  const v=villages[villageIndex],item=v.shop[itemIndex];
+  if(state.gold<item.price){toast("Недостатньо золота");return}
+  state.gold-=item.price;
+  if(item.type==="health")state.potions.health++;
+  else if(item.type==="attack")state.potions.attack++;
+  else if(item.type==="rare")state.herbs.rare++;
+  else if(item.type==="epic")state.herbs.epic++;
+  else if(item.type==="weapon")state.weapon={name:item.name,power:item.power};
+  else if(item.type==="armor")state.armor={name:item.name,def:item.def};
+  addJournal("Сільська крамниця",`Придбано «${item.name}» у селі «${v.name}».`);
+  save();renderAll();visitVillage(villageIndex);toast("Покупку завершено");
+}
 
 function renderAlchemy(){
   document.getElementById("view").innerHTML=`<div class="view-header"><div><h1>Алхімічна майстерня</h1><p>Перетворюй трави на корисні зілля</p></div><strong>Трави: ${state.herbs.common+state.herbs.rare+state.herbs.epic}</strong></div><div class="alchemy-grid">${[
