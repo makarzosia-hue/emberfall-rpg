@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emberfall — текстова RPG</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>E</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">E</span><div><b>EMBERFALL</b><small>Хроніки попелу</small></div></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" title="Звук">♫</button>
+        <button class="admin-btn" id="adminBtn">АДМІН</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel player-panel">
+        <div class="portrait"><div class="portrait-rune">ᚲ</div><span id="levelBadge">Рівень 1</span></div>
+        <h2 id="playerName">Мандрівник</h2>
+        <div class="stat-row"><span>Здоров’я</span><b id="hpText">100 / 100</b></div>
+        <div class="bar hp"><div id="hpBar"></div></div>
+        <div class="stat-row"><span>Досвід</span><b id="xpText">0 / 100</b></div>
+        <div class="bar xp"><div id="xpBar"></div></div>
+        <div class="resources">
+          <div><small>ЗОЛОТО</small><strong id="goldText">75</strong></div>
+          <div><small>ЕСЕНЦІЯ</small><strong id="essenceText">0</strong></div>
+        </div>
+        <div class="equipment">
+          <h3>Спорядження</h3>
+          <div class="equip-row"><span>⚔</span><div><small>Зброя</small><b id="weaponText">Тупий меч</b></div></div>
+          <div class="equip-row"><span>◈</span><div><small>Броня</small><b id="armorText">Ганчір’я</b></div></div>
+        </div>
+      </aside>
+
+      <section class="panel main-panel">
+        <nav class="tabs">
+          <button class="tab active" data-view="map">КАРТА</button>
+          <button class="tab" data-view="shop">МАГАЗИН</button>
+          <button class="tab" data-view="alchemy">АЛХІМІЯ</button>
+          <button class="tab" data-view="inventory">ІНВЕНТАР</button>
+        </nav>
+        <div id="view" class="view"></div>
+      </section>
+
+      <aside class="panel journal-panel">
+        <div class="journal-tabs"><button class="active">ЖУРНАЛ</button><button id="logBtn">ХРОНІКА</button></div>
+        <div id="journal" class="journal"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
